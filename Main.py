@@ -18,34 +18,45 @@ def display_manu():
        else:
            print("valid Input")
     return option
-def main():
-    option = display_manu()
-    if option == 1:
-        name = input ("Enter Employee")
-        id = input("Enter Employee ID")
-        department = input ("Enter department")
-        designation = input ("Enter designation")
+def CreateEmp():
+            name = (input ("Enter Employee: "))
+            id = (input("Enter Employee ID" ))
+            department = (input ("Enter department: "))
+            designation = (input ("Enter designation: "))
 
-        emp1 = Employee(name,id,department,designation)
-        print(emp1.name)
+            emp1 = Employee(name,id,department,designation)
+            print (emp1)
 
-    elif option == 2:
+def CreateSalary():
+    while True:
 
-       basic_salary = (input("Enter Basic Salary: "))
-       if basic_salary.replace (".","").isdigit():
+        basic_salary = (input("Enter Basic Salary: "))
+        if basic_salary.replace (".","").isdigit():
             basic_salary = float(basic_salary)
-       allowance = (input("Enter Allowance: "))
-       if allowance.replace (".","").isdigit():
-            allowance = float(allowance)
+            break
+        else:
+            print("Enter valid allowance")
 
-    Salary_1 = Salary(basic_salary,allowance)
-    print(Salary_1.calculate_net_salary())
-    Salary_2 = Salary(320000.00, 2000.00)
-    print(Salary_2.calculate_net_salary())
-    
+    while True :
+        allowance = (input("Enter Allowance: "))
+        if allowance.replace (".","").isdigit():
+               allowance = float(allowance)
+        else:
+                  print("Enter valid value")
+        
 
-    
+def main():
+    while True:
+     option = display_manu()
+     if option == 1:
+         CreateEmp()
+     elif option == 2:
+         CreateSalary()
+     elif option ==3:
+         print("Exit")
 
+
+  
 if __name__ == "__main__":
     display_manu()
     main()
